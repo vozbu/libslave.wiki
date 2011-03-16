@@ -1,1 +1,1 @@
-Welcome to the libslave wiki!
+Please see [[README]].
