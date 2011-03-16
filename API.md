@@ -2,10 +2,6 @@
 
 ##Initializing the connection and reading the binary logs:##
 
-Here we will walk through a minimal `libslave` application and explain the classes and methods used. 
-
-Let's begin.
-
 ```C++
 #include "Slave.h"
 ```
@@ -65,3 +61,4 @@ Note that if a `master_info_file` is provided, then this method will first attem
 
 Updating the `master_info_file` while your app is running is *your own* responsibility, not the library's. Calling the `slave::stats::writeMasterInfoFile()` function will save the current binlog position to the `master_info_file`. Please call this function at the correct and logically-consistent places in your app's logic.
 
+##Interpreting a row-level event:##
