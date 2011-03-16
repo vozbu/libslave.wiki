@@ -1,4 +1,3 @@
-
 #libslave Programmer's Documentation#
 
 Here we will walk through a minimal `libslave` application and explain the classes and methods used. 
@@ -48,7 +47,7 @@ This method will initialize internal library structures. It is mandatory and mus
 
 ```C++
     slave.createDatabaseStructure();
-````
+```
 
 This method will connect to the master and retrieve the database schema(s) for the monitored tables. This method is mandatory and must be called after `init()`.
 
@@ -59,4 +58,8 @@ This method will connect to the master and retrieve the database schema(s) for t
 This method will connect to the master and start reading the replication binlogs, in an infinite loop.
 
 Note that if a `master_info_file` is provided, then this method will first attempt to read the binlog position and binlog name from this file. (The format is simple and plain-text: the binlog position on the first line, and then the binlog name on the second line.) If `master_info_file` cannot be read or parsed, or if no such file is provided, then the method will use the last known binlog position and binlog name gotten from the master.
+
+**PLEASE NOTE!!**
+
+Updating the `master_info_file` while your app is running is *your own* responsibility, not the library's. Calling the `slave::stats::writeMasterInfoFile()` function will save the current binlog position to the `master_info_file`. Please call this function at the correct and logically-consistent places in your app's logic.
 
