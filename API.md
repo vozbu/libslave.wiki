@@ -1,5 +1,7 @@
 #libslave Programmer's Documentation#
 
+##Initializing the connection and reading the binary logs:##
+
 Here we will walk through a minimal `libslave` application and explain the classes and methods used. 
 
 Let's begin.
