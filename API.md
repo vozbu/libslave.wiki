@@ -62,3 +62,43 @@ Note that if a `master_info_file` is provided, then this method will first attem
 Updating the `master_info_file` while your app is running is *your own* responsibility, not the library's. Calling the `slave::stats::writeMasterInfoFile()` function will save the current binlog position to the `master_info_file`. Please call this function at the correct and logically-consistent places in your app's logic.
 
 ##Interpreting a row-level event:##
+
+One event (meaning the changes to one row of the table) is represented by this structure:
+
+```C++
+typedef std::map<std::string, std::pair<std::string, boost::any> > Row;
+
+struct RecordSet {
+    Row m_row, m_old_row;
+
+    std::string tbl_name;
+    std::string db_name;
+
+    time_t when;
+
+    enum TypeEvent { Update, Delete, Write, PreInit, PostInit };
+
+    TypeEvent type_event;
+         
+    unsigned int master_id;
+};
+```
+
+A `Row` is one row of the table. Is is a `map` where the keys are the names of the table's fields, and the values are a pair of (field type, field data). The field type is a string, in the same syntax as you'd see, for example, in mysql's `show create table`. The field data is a `boost::any` object. The actual type of the data varies depending on the field's mysql type; see below.
+
+A `RecordSet` is one row of the table, plus several supplementary properties of the event.
+
+`m_row` holds the values of the row. All fields of the table will be present, unless the field's value is a mysql `NULL`. (`NULL` values are represented by an absense of the field in the `Row`!)
+
+`m_old_row` is only relevant for `UPDATE` events; in this case, `m_old_row` holds the values of the row *before* the update; `m_row` holds the values of the row *after* the update. For `INSERT` and `DELETE` events, `m_old_row` will always be equal to `m_row`.
+
+`db_name` and `tbl_name` are the database and table name, respectively.
+
+`when` is the timestamp of the event on the server; this is useful for tracking the replication lag. (Like mysql's "seconds behind master".)
+
+`type_event` is a flag indicating the type of the event. Possible values are `Update`, `Delete` and `Write` -- indicating `UPDATE`, `DELETE` and `INSERT` operations on the master, respectively. (`PreInit` and `PostInit` are not used by `libslave` itself and might be needed only for third-party wrappers.)
+
+`master_id` is the server-id of the master where this event originated. (Note: this may be different from the server-id of the master of `libslave`'s connection!) This value is equivalent to mysql's `@@server_id` variable.
+
+
+
