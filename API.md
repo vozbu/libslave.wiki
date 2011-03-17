@@ -102,22 +102,22 @@ A `RecordSet` is one row of the table, plus several supplementary properties of 
 
 ##Mapping the mysql type to C++ type##
 
-    `tiny` → `char`
-    `short` → `uint16`
-     `medium` → `uint32`
-     `long` → `uint32`
-     `long long` → `ulonglong`
-     `double` → `double`
-      `float` → `float`
-      `timestamp` → `uint32`
-      `year` → `char`
-      `datetime` → `ulonglong`
-      `date` → `uint32`
-      `time` → `uint32`
-      `enum` → `int`
-      `set` → `ulonglong`
-      `varchar` → `std::string`
-      `text` → `std::string`
-      `blob` → `std::string`
+  * `tiny` → `char`
+  * `short` → `uint16`
+  * `medium` → `uint32`
+  * `long` → `uint32`
+  * `long long` → `ulonglong`
+  * `double` → `double`
+  * `float` → `float`
+  * `timestamp` → `uint32`
+  * `year` → `char`
+  * `datetime` → `ulonglong`
+  * `date` → `uint32`
+  * `time` → `uint32`
+  * `enum` → `int`
+  * `set` → `ulonglong`
+  * `varchar` → `std::string`
+  * `text` → `std::string`
+  * `blob` → `std::string`
 
 Note that for mysql's date/datetime fields you'll need additional post-processing to convert the data to a proper POSIX-style time structure. (For example, a mysql `datetime` value is represented as a 64-bit number similar to this: `20110313094909`.)
