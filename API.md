@@ -98,7 +98,26 @@ A `RecordSet` is one row of the table, plus several supplementary properties of 
 
 `type_event` is a flag indicating the type of the event. Possible values are `Update`, `Delete` and `Write` -- indicating `UPDATE`, `DELETE` and `INSERT` operations on the master, respectively. (`PreInit` and `PostInit` are not used by `libslave` itself and might be needed only for third-party wrappers.)
 
-`master_id` is the server-id of the master where this event originated. (Note: this may be different from the server-id of the master of `libslave`'s connection!) This value is equivalent to mysql's `@@server_id` variable.
+`master_id` is the server-id of the master where this event originated. (Note: this may be different from the server-id of the master of libslave's connection!) This value is equivalent to mysql's `@@server_id` variable.
 
+##Mapping the mysql type to C++ type##
 
+    `tiny` → `char`
+    `short` → `uint16`
+     `medium` → `uint32`
+     `long` → `uint32`
+     `long long` → `ulonglong`
+     `double` → `double`
+      `float` → `float`
+      `timestamp` → `uint32`
+      `year` → `char`
+      `datetime` → `ulonglong`
+      `date` → `uint32`
+      `time` → `uint32`
+      `enum` → `int`
+      `set` → `ulonglong`
+      `varchar` → `std::string`
+      `text` → `std::string`
+      `blob` → `std::string`
 
+Note that for mysql's date/datetime fields you'll need additional post-processing to convert the data to a proper POSIX-style time structure. (For example, a mysql `datetime` value is represented as a 64-bit number similar to this: `20110313094909`.)
