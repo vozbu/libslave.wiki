@@ -120,4 +120,7 @@ A `RecordSet` is one row of the table, plus several supplementary properties of 
   * `text` → `std::string`
   * `blob` → `std::string`
 
-Note that for mysql's date/datetime fields you'll need additional post-processing to convert the data to a proper POSIX-style time structure. (For example, a mysql `datetime` value is represented as a 64-bit number similar to this: `20110313094909`.)
+Note that for mysql's date/datetime fields you'll need additional post-processing to convert the data to a proper POSIX-style time structure.
+
+  * `date` value consists of a day in first 5 bits (values from 1 to 31), a month in the next 4 bits (values from 1 to 12), and a year in the rest of value.
+  * `datetime` value is represented as a 64-bit number similar to this: `20110313094909`.
