@@ -107,7 +107,7 @@ A `RecordSet` is one row of the table, plus several supplementary properties of 
   * `medium` → `uint32`
   * `long` → `uint32`
   * `long long` → `ulonglong`
-  * `decimal` -> `void`
+  * `decimal` -> `double`
   * `double` → `double`
   * `float` → `float`
   * `timestamp` → `uint32`
