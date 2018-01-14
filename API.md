@@ -1,6 +1,6 @@
-#libslave Programmer's Documentation#
+# libslave Programmer's Documentation#
 
-##Initializing the connection and reading the binary logs:##
+## Initializing the connection and reading the binary logs
 
 ```C++
 #include "Slave.h"
@@ -61,7 +61,7 @@ Note that if a `master_info_file` is provided, then this method will first attem
 
 Updating the `master_info_file` while your app is running is *your own* responsibility, not the library's. Calling the `slave::stats::writeMasterInfoFile()` function will save the current binlog position to the `master_info_file`. Please call this function at the correct and logically-consistent places in your app's logic.
 
-##Interpreting a row-level event:##
+## Interpreting a row-level event
 
 One event (meaning the changes to one row of the table) is represented by this structure:
 
@@ -100,7 +100,7 @@ A `RecordSet` is one row of the table, plus several supplementary properties of 
 
 `master_id` is the server-id of the master where this event originated. (Note: this may be different from the server-id of the master of libslave's connection!) This value is equivalent to mysql's `@@server_id` variable.
 
-##Mapping the mysql type to C++ type##
+## Mapping the mysql type to C++ type
 
   * `tiny` → `char`
   * `short` → `uint16`
