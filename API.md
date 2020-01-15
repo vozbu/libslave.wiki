@@ -125,4 +125,3 @@ Note that for mysql's date/datetime fields you'll need additional post-processin
 
   * `date` value consists of a day in first 5 bits (values from 1 to 31), a month in the next 4 bits (values from 1 to 12), and a year in the rest of value.
   * `datetime` value is represented as a 64-bit number similar to this: `20110313094909`.
-  * `decimal` fields can be in the table, but they will be skipped.
