@@ -1,4 +1,4 @@
-# libslave Programmer's Documentation#
+# libslave Programmer's Documentation
 
 ## Initializing the connection and reading the binary logs
 
@@ -102,26 +102,40 @@ A `RecordSet` is one row of the table, plus several supplementary properties of 
 
 ## Mapping the mysql type to C++ type
 
-  * `tiny` → `char`
-  * `short` → `uint16`
-  * `medium` → `uint32`
-  * `long` → `uint32`
-  * `long long` → `ulonglong`
-  * `decimal` -> `double`
-  * `double` → `double`
-  * `float` → `float`
-  * `timestamp` → `uint32`
-  * `year` → `char`
-  * `datetime` → `ulonglong`
-  * `date` → `uint32`
-  * `time` → `uint32`
+  * `int` → `uint32_t`
+  * `bigint` → `unsigned long long`
+  * `mediumint` → `uint32_t`
+  * `smallint` → `uint16_t`
+  * `tinyint` → `char`
+  * `bit` → `uint64_t`
   * `enum` → `int`
-  * `set` → `ulonglong`
+  * `set` → `unsigned long long`
+  * `float` → `float`
+  * `double` → `double`
+  * `decimal` → `double`
+  * `date` → `uint32_t`
+  * `time` → `int32_t`
+  * `datetime` → `unsigned long long`
+  * `timestamp` → `uint32_t`
+  * `char` → `std::string`
   * `varchar` → `std::string`
+  * `tinytext` → `std::string`
   * `text` → `std::string`
+  * `mediumtext` → `std::string`
+  * `long text` → `std::string`
   * `blob` → `std::string`
+
+Note that signed and unsigned MySQL types are both mapped to unsigned C++ types, i.e. `smallint -1` will become `uint16_t(-1)` in C++ (65535).
 
 Note that for mysql's date/datetime fields you'll need additional post-processing to convert the data to a proper POSIX-style time structure.
 
   * `date` value consists of a day in first 5 bits (values from 1 to 31), a month in the next 4 bits (values from 1 to 12), and a year in the rest of value.
   * `datetime` value is represented as a 64-bit number similar to this: `20110313094909`.
+
+Code for it is provided in file types.h - functions
+```cpp
+// Converts date from slave to timestamp assuming date is specified in local timezone.
+time_t date2time(MY_DATE date);
+// Converts date and time from slave to timestamp assuming date is specified in local timezone.
+time_t datetime2time(MY_DATETIME datetime);
+```
