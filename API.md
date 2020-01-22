@@ -112,7 +112,7 @@ A `RecordSet` is one row of the table, plus several supplementary properties of 
   * `set` → `unsigned long long`
   * `float` → `float`
   * `double` → `double`
-  * `decimal` → `double`
+  * `decimal` → `slave::decimal` (convertible to double)
   * `date` → `uint32_t`
   * `time` → `int32_t`
   * `datetime` → `unsigned long long`
